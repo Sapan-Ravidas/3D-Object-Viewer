@@ -23,19 +23,20 @@ class MainViewModelTest {
         val asset = ModelAsset("Boat", "models/toy_boat.glb")
         viewModel.addModel(asset)
         
-        assertEquals(1, viewModel.models.size)
-        assertEquals("Boat", viewModel.models[0].name)
+        val models = viewModel.uiState.value.models
+        assertEquals(1, models.size)
+        assertEquals("Boat", models[0].name)
     }
 
     @Test
     fun `removeModel should decrease the size of models list`() {
         val asset = ModelAsset("Boat", "models/toy_boat.glb")
         viewModel.addModel(asset)
-        val modelState = viewModel.models[0]
+        val modelState = viewModel.uiState.value.models[0]
         
         viewModel.removeModel(modelState)
         
-        assertTrue(viewModel.models.isEmpty())
+        assertTrue(viewModel.uiState.value.models.isEmpty())
     }
 
     @Test
@@ -44,7 +45,8 @@ class MainViewModelTest {
         viewModel.addModel(asset)
         viewModel.addModel(asset)
         
-        assertEquals(1L, viewModel.models[0].id)
-        assertEquals(2L, viewModel.models[1].id)
+        val models = viewModel.uiState.value.models
+        assertEquals(1L, models[0].id)
+        assertEquals(2L, models[1].id)
     }
 }
